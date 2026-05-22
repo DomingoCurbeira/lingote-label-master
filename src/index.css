@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lingote-gold: #D4AF37;
+  --color-lingote-black: #0F0F0F;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  @page {
+    size: 100mm 100mm;
+    margin: 0;
+  }
+  /* Forzar que solo se imprima el contenedor de la etiqueta */
+  #label-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100mm;
+    height: 100mm;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
